@@ -306,7 +306,10 @@
   "dis-cache": {
     "at_ring1": "0.2.7",
     "at_ring2": "0.2.7",
-    "tt_ring1": "0.2.7"
+    "tt_ring1": "0.2.7",
+    "tt_ring2": "0.2.7",
+    "prod_ring1": "0.2.7",
+    "prod_ring2": "0.2.7"
   },
   "workload-identity-serviceaccount": {
     "at_ring1": "1.0.0",
