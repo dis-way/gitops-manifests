@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.7](https://github.com/dis-way/gitops-manifests/compare/oci-dis-cache-v0.2.6...oci-dis-cache-v0.2.7) (2026-11-30)
+
+
+### Dependency Updates
+
+* update valkey/valkey docker tag to v9.2.1 ([#1612](https://github.com/dis-way/gitops-manifests/issues/1612)) ([120a5f3](https://github.com/dis-way/gitops-manifests/commit/120a5f34f1783604c425881e07e2321cad1f5db3))
+
 ## [0.2.6](https://github.com/dis-way/gitops-manifests/compare/oci-dis-cache-v0.2.5...oci-dis-cache-v0.2.6) (2026-10-22)
 
 
