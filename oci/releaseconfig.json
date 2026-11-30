@@ -304,7 +304,7 @@
     "prod_ring2": "2.0.3"
   },
   "dis-cache": {
-    "at_ring1": "0.2.6",
+    "at_ring1": "0.2.7",
     "at_ring2": "0.2.6",
     "tt_ring1": "0.2.4"
   },
