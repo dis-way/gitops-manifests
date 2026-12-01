@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.1](https://github.com/dis-way/gitops-manifests/compare/oci-otel-collector-v2.3.0...oci-otel-collector-v2.3.1) (2026-12-01)
+
+
+### Dependency Updates
+
+* update ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib docker tag to v0.166.0 ([#2318](https://github.com/dis-way/gitops-manifests/issues/2318)) ([09630ee](https://github.com/dis-way/gitops-manifests/commit/09630eead5426104c3ca59c3af04e84783fb025e))
+
 ## [2.3.0](https://github.com/dis-way/gitops-manifests/compare/oci-otel-collector-v2.2.1...oci-otel-collector-v2.3.0) (2026-11-09)
 
 
