@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.7.7](https://github.com/dis-way/gitops-manifests/compare/oci-headscale-v2.7.6...oci-headscale-v2.7.7) (2026-12-01)
+
+
+### Dependency Updates
+
+* update juanfont/headscale docker tag to v0.29.8 ([#2533](https://github.com/dis-way/gitops-manifests/issues/2533)) ([2e6e22b](https://github.com/dis-way/gitops-manifests/commit/2e6e22b0f9fba17580c7db85d320bbde3e0d1d2b))
+
 ## [2.7.6](https://github.com/dis-way/gitops-manifests/compare/oci-headscale-v2.7.5...oci-headscale-v2.7.6) (2026-11-10)
 
 
