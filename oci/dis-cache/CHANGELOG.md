@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.8](https://github.com/dis-way/gitops-manifests/compare/oci-dis-cache-v0.2.7...oci-dis-cache-v0.2.8) (2026-12-01)
+
+
+### Dependency Updates
+
+* update oliver006/redis_exporter docker tag to v1.99.0 ([#1611](https://github.com/dis-way/gitops-manifests/issues/1611)) ([466a59f](https://github.com/dis-way/gitops-manifests/commit/466a59fc953806235e2e1aec03a32a600474b672))
+
 ## [0.2.7](https://github.com/dis-way/gitops-manifests/compare/oci-dis-cache-v0.2.6...oci-dis-cache-v0.2.7) (2026-11-30)
 
 
