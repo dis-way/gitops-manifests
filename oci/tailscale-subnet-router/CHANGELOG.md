@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.4](https://github.com/dis-way/gitops-manifests/compare/oci-tailscale-subnet-router-v2.0.3...oci-tailscale-subnet-router-v2.0.4) (2026-12-01)
+
+
+### Dependency Updates
+
+* update tailscale/tailscale docker tag to v1.104.7 ([#2534](https://github.com/dis-way/gitops-manifests/issues/2534)) ([7087d04](https://github.com/dis-way/gitops-manifests/commit/7087d045a9e21259b1770c25309d7167d99661b9))
+
 ## [2.0.3](https://github.com/dis-way/gitops-manifests/compare/oci-tailscale-subnet-router-v2.0.2...oci-tailscale-subnet-router-v2.0.3) (2026-10-30)
 
 
