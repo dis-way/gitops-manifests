@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.9](https://github.com/dis-way/gitops-manifests/compare/oci-kube-state-metrics-v1.2.8...oci-kube-state-metrics-v1.2.9) (2026-12-02)
+
+
+### Dependency Updates
+
+* update helm release kube-state-metrics to v9 ([#2591](https://github.com/dis-way/gitops-manifests/issues/2591)) ([f5c0608](https://github.com/dis-way/gitops-manifests/commit/f5c0608d57d2974c8930fcbe944e6783f7409bfe))
+
 ## [1.2.8](https://github.com/dis-way/gitops-manifests/compare/oci-kube-state-metrics-v1.2.7...oci-kube-state-metrics-v1.2.8) (2026-10-30)
 
 
