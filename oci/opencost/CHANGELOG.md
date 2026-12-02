@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.18](https://github.com/dis-way/gitops-manifests/compare/oci-opencost-v0.2.17...oci-opencost-v0.2.18) (2026-12-02)
+
+
+### Dependency Updates
+
+* update helm release opencost to v2.5.35 ([#2543](https://github.com/dis-way/gitops-manifests/issues/2543)) ([5346553](https://github.com/dis-way/gitops-manifests/commit/534655384d3cb718484c43c425d8cd5834decbdb))
+
 ## [0.2.17](https://github.com/dis-way/gitops-manifests/compare/oci-opencost-v0.2.16...oci-opencost-v0.2.17) (2026-11-26)
 
 
