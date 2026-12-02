@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.1](https://github.com/dis-way/gitops-manifests/compare/oci-external-secrets-operator-v1.15.0...oci-external-secrets-operator-v1.15.1) (2026-12-02)
+
+
+### Dependency Updates
+
+* update helm release external-secrets to v2.15.0 ([#2556](https://github.com/dis-way/gitops-manifests/issues/2556)) ([41da15c](https://github.com/dis-way/gitops-manifests/commit/41da15c57e0998e680b632d04ee1af8db09e7c5e))
+
 ## [1.15.0](https://github.com/dis-way/gitops-manifests/compare/oci-external-secrets-operator-v1.14.0...oci-external-secrets-operator-v1.15.0) (2026-11-09)
 
 
