@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.5](https://github.com/dis-way/gitops-manifests/compare/oci-grafana-public-v1.1.4...oci-grafana-public-v1.1.5) (2026-12-02)
+
+
+### Dependency Updates
+
+* update dependency grafana/azure-prometheus-datasource to v1.0.12 ([#2490](https://github.com/dis-way/gitops-manifests/issues/2490)) ([664d270](https://github.com/dis-way/gitops-manifests/commit/664d270182928c4768abfa43972596f2b9b11ed6))
+* update docker.io/grafana/grafana docker tag to v13.3.2 ([#2497](https://github.com/dis-way/gitops-manifests/issues/2497)) ([1832052](https://github.com/dis-way/gitops-manifests/commit/18320527c5d4d79428dc0b318878fa9a4079ed67))
+
 ## [1.1.4](https://github.com/dis-way/gitops-manifests/compare/oci-grafana-public-v1.1.3...oci-grafana-public-v1.1.4) (2026-11-10)
 
 
