@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.2](https://github.com/dis-way/gitops-manifests/compare/oci-grafana-operator-v3.0.1...oci-grafana-operator-v3.0.2) (2026-12-02)
+
+
+### Dependency Updates
+
+* update helm release grafana-operator to v5.26.0 ([#2557](https://github.com/dis-way/gitops-manifests/issues/2557)) ([d43fb97](https://github.com/dis-way/gitops-manifests/commit/d43fb97ef10a0a23aaecd003d891a6fed09b93bb))
+
 ## [3.0.1](https://github.com/dis-way/gitops-manifests/compare/oci-grafana-operator-v3.0.0...oci-grafana-operator-v3.0.1) (2026-10-08)
 
 
