@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.20.0](https://github.com/dis-way/gitops-manifests/compare/oci-traefik-v3.19.0...oci-traefik-v3.20.0) (2026-12-02)
+
+
+### Features
+
+* **traefik:** upgrade Traefik Helm chart to 42.4.3 ([#2551](https://github.com/dis-way/gitops-manifests/issues/2551)) ([a8d0750](https://github.com/dis-way/gitops-manifests/commit/a8d075080ae8ef164dabfd487488ff4cb073d643))
+
 ## [3.19.0](https://github.com/dis-way/gitops-manifests/compare/oci-traefik-v3.18.0...oci-traefik-v3.19.0) (2026-11-26)
 
 
