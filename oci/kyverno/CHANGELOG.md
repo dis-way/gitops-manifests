@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.7](https://github.com/dis-way/gitops-manifests/compare/oci-kyverno-v1.3.6...oci-kyverno-v1.3.7) (2026-12-02)
+
+
+### Dependency Updates
+
+* update kyverno helm charts to v3.10.0 ([#2573](https://github.com/dis-way/gitops-manifests/issues/2573)) ([735d657](https://github.com/dis-way/gitops-manifests/commit/735d6573f27ea2f9a592bfe0eee3b71724a41387))
+
 ## [1.3.6](https://github.com/dis-way/gitops-manifests/compare/oci-kyverno-v1.3.5...oci-kyverno-v1.3.6) (2026-10-29)
 
 
