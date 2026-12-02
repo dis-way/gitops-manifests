@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.7.8](https://github.com/dis-way/gitops-manifests/compare/oci-headscale-v2.7.7...oci-headscale-v2.7.8) (2026-12-02)
+
+
+### Dependency Updates
+
+* update chainguard/kubectl:latest-dev docker digest to 6b17475 ([#2482](https://github.com/dis-way/gitops-manifests/issues/2482)) ([67eaa4a](https://github.com/dis-way/gitops-manifests/commit/67eaa4a5b53b1049d6d64fd5463f67219ccc4e07))
+
 ## [2.7.7](https://github.com/dis-way/gitops-manifests/compare/oci-headscale-v2.7.6...oci-headscale-v2.7.7) (2026-12-01)
 
 
