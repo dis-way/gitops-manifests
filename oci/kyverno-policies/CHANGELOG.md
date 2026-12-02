@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.6](https://github.com/dis-way/gitops-manifests/compare/oci-kyverno-policies-v1.4.5...oci-kyverno-policies-v1.4.6) (2026-12-02)
+
+
+### Dependency Updates
+
+* update kyverno helm charts to v3.10.0 ([#2573](https://github.com/dis-way/gitops-manifests/issues/2573)) ([735d657](https://github.com/dis-way/gitops-manifests/commit/735d6573f27ea2f9a592bfe0eee3b71724a41387))
+* update kyverno helm charts to v3.9.2 ([#2299](https://github.com/dis-way/gitops-manifests/issues/2299)) ([1ccc466](https://github.com/dis-way/gitops-manifests/commit/1ccc4664293e99e950a99bdfbc3e1023a536ccc9))
+
 ## [1.4.5](https://github.com/dis-way/gitops-manifests/compare/oci-kyverno-policies-v1.4.4...oci-kyverno-policies-v1.4.5) (2026-10-09)
 
 
