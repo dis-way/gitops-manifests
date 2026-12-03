@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.2](https://github.com/dis-way/gitops-manifests/compare/oci-azure-service-operator-v1.5.1...oci-azure-service-operator-v1.5.2) (2026-12-03)
+
+
+### Dependency Updates
+
+* update helm release azure-service-operator to v2.23.0 ([#2637](https://github.com/dis-way/gitops-manifests/issues/2637)) ([4405850](https://github.com/dis-way/gitops-manifests/commit/4405850a5a05d6f66f8c3123d1491918cab3cfd0))
+
 ## [1.5.1](https://github.com/dis-way/gitops-manifests/compare/oci-azure-service-operator-v1.5.0...oci-azure-service-operator-v1.5.1) (2026-11-25)
 
 
