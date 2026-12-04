@@ -1,0 +1,22 @@
+# :80 -> HTTPS. The Gateway's own redirect does not cover ListenerSets. See
+# oci/envoy-gateway default-gateway/http-redirect.yaml for why 308 and no port.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ${LISTENER_NAME}-http-to-https
+  namespace: envoy-gateway-system
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: ${LISTENER_NAME}
+      # Without sectionName the route also attaches to :443 and loops.
+      sectionName: http
+  hostnames:
+    - '${LISTENER_HOSTNAME}'
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            statusCode: 308

@@ -79,6 +79,11 @@
       "release-type": "simple",
       "component": "oci-envoy-gateway-crds"
     },
+    "oci/envoy-listener-set": {
+      "release-type": "simple",
+      "component": "oci-envoy-listener-set",
+      "initial-version": "0.1.0"
+    },
     "oci/external-secrets-operator": {
       "release-type": "simple",
       "component": "oci-external-secrets-operator"
