@@ -11,6 +11,7 @@ spec:
     namespace: envoy-gateway-system
   # Routes from any namespace may attach, but edge-route-guard only admits a
   # route from namespaces annotated with <hostname>/edge-allowed-paths.
+  # HTTPRoute only: the guard does not check GRPCRoutes.
   listeners:
     - name: https
       protocol: HTTPS
@@ -19,6 +20,9 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
+        kinds:
+          - group: gateway.networking.k8s.io
+            kind: HTTPRoute
       tls:
         mode: Terminate
         certificateRefs:
@@ -31,3 +35,6 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
+        kinds:
+          - group: gateway.networking.k8s.io
+            kind: HTTPRoute
