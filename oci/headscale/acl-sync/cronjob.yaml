@@ -32,7 +32,7 @@ spec:
           containers:
             - name: apply
               # renovate: datasource=docker depName=chainguard/kubectl
-              image: altinncr.azurecr.io/docker.io/chainguard/kubectl:latest-dev@sha256:6b174751ebc9c3d857c9ddcd6a1dc8edead6ae0db5589e7daf22fdd1c315946a
+              image: altinncr.azurecr.io/docker.io/chainguard/kubectl:latest-dev@sha256:f391c3bf0abdee819ed875f42ef4dbc30a15b6f489b111f7870cb7b5911e8814
               command: ["/bin/sh", "/scripts/apply-acl.sh"]
               env:
                 - name: HOME
