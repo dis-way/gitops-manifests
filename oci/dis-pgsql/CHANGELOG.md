@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.5](https://github.com/dis-way/gitops-manifests/compare/oci-dis-pgsql-v0.3.4...oci-dis-pgsql-v0.3.5) (2026-12-07)
+
+
+### Dependency Updates
+
+* update ghcr.io/altinn/altinn-platform/dis-pgsql-operator docker tag to v0.15.3 ([#2669](https://github.com/dis-way/gitops-manifests/issues/2669)) ([5ee64b6](https://github.com/dis-way/gitops-manifests/commit/5ee64b6bb591e1de9eb8f35e0e1f06a77e119c5e))
+
 ## [0.3.4](https://github.com/dis-way/gitops-manifests/compare/oci-dis-pgsql-v0.3.3...oci-dis-pgsql-v0.3.4) (2026-11-26)
 
 
