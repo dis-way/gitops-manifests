@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.2](https://github.com/dis-way/gitops-manifests/compare/oci-otel-operator-v2.0.1...oci-otel-operator-v2.0.2) (2026-12-07)
+
+
+### Dependency Updates
+
+* update helm release opentelemetry-operator to v0.130.0 ([#2584](https://github.com/dis-way/gitops-manifests/issues/2584)) ([f4a69c6](https://github.com/dis-way/gitops-manifests/commit/f4a69c6ceaf86d6a5c33fa3da4acc62b0d748393))
+
 ## [2.0.1](https://github.com/dis-way/gitops-manifests/compare/oci-otel-operator-v2.0.0...oci-otel-operator-v2.0.1) (2026-12-01)
 
 
