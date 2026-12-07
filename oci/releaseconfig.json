@@ -221,7 +221,7 @@
     "tt_ring1": "2.0.2",
     "tt_ring2": "2.0.2",
     "prod_ring1": "2.0.2",
-    "prod_ring2": "2.0.1"
+    "prod_ring2": "2.0.2"
   },
   "otel-collector": {
     "at_ring1": "2.3.1",
