@@ -19,9 +19,25 @@ Deploys the DIS Blob Operator, which manages Azure Blob Storage accounts and con
 
 The Flux Kustomization passes `DISBLOB_VPN_EXIT_NODE_SUBNET_ID`, `DISBLOB_BASE_TAGS`, `DISBLOB_DEFAULT_REDUNDANCY` and `DISBLOB_MAX_ACCOUNTS_PER_NAMESPACE` as YAML block scalars. Flux substitutes variables as text, so a plain JSON object, number or empty value is not a string and the Kustomization CRD refuses it. The operator receives these four values with a trailing newline, or empty.
 
+A cluster reads the seven required variables from the dis-system Key Vault. The `secrets` layer, or `multitenancy/secrets` on DIS core clusters, syncs them into the `dis-blob-vars` Secret. The Flux Kustomization for `.` or `multitenancy` reads that Secret with `postBuild.substituteFrom`. Every Key Vault secret in the table must exist, or the `ExternalSecret` fails to sync.
+
+| Key Vault secret | Variable |
+|------------------|----------|
+| `dis-blob-disblob-azure-subscription-id` | `DISBLOB_AZURE_SUBSCRIPTION_ID` |
+| `dis-blob-disblob-azure-tenant-id` | `DISBLOB_AZURE_TENANT_ID` |
+| `dis-blob-disblob-resource-group` | `DISBLOB_RESOURCE_GROUP` |
+| `dis-blob-disblob-location` | `DISBLOB_LOCATION` |
+| `dis-blob-disblob-env` | `DISBLOB_ENV` |
+| `dis-blob-disblob-aks-subnet-ids` | `DISBLOB_AKS_SUBNET_IDS` |
+| `dis-blob-disblob-base-tags` | `DISBLOB_BASE_TAGS` |
+
+The Secret does not hold `DISBLOB_VPN_EXIT_NODE_SUBNET_ID`, `DISBLOB_DEFAULT_REDUNDANCY` or `DISBLOB_MAX_ACCOUNTS_PER_NAMESPACE`. Terraform writes no Key Vault secret for an empty value, so these secrets are missing on a cluster that does not set them, and one missing secret stops the whole `ExternalSecret`. Pass them with `postBuild.substitute` when a cluster sets them.
+
 ## Layers
 
 | Path | Description |
 |------|-------------|
 | `.` | The operator OCIRepository and its Flux Kustomization, in `flux-system` |
 | `multitenancy` | Same resources as `.`, moved to `platform-system` |
+| `secrets` | `ExternalSecret` in `flux-system` that reads the required variables from `dis-system-store` (`oci/external-secrets-operator` `adminservices/post-deploy` or `apps/post-deploy`). The `.` layer depends on it for `substituteFrom`. Apply this layer first |
+| `multitenancy/secrets` | Same `ExternalSecret` as `secrets`, moved to `platform-system`, where `dis-system-store` is on DIS core clusters (`oci/external-secrets-operator` `multitenancy/post-deploy`). The `multitenancy` layer depends on it for `substituteFrom`. Apply this layer first |
