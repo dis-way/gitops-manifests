@@ -26,6 +26,7 @@ spec:
           - managedidentity.azure.com
           - network.azure.com
           - servicebus.azure.com
+          - storage.azure.com
         apiVersions: ["*"]
         resources: ["*"]
         operations: ["CREATE", "UPDATE", "DELETE"]
@@ -36,7 +37,8 @@ spec:
     # DIS platform operators that create ASO objects for products.
     - name: operators
       expression: |-
-        ['system:serviceaccount:dis-identity-operator-system:dis-identity-operator-controller-manager',
+        ['system:serviceaccount:dis-blob-operator-system:dis-blob-operator-controller-manager',
+         'system:serviceaccount:dis-identity-operator-system:dis-identity-operator-controller-manager',
          'system:serviceaccount:dis-messaging-operator-system:dis-messaging-operator-controller-manager',
          'system:serviceaccount:dis-pgsql-operator-system:dis-pgsql-operator-controller-manager',
          'system:serviceaccount:dis-vault-operator-system:dis-vault-operator-controller-manager']
