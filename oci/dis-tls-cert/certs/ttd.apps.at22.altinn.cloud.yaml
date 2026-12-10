@@ -5,6 +5,11 @@ metadata:
   namespace: dis-tls-cert
 spec:
   secretName: ttd-apps-at22-altinn-cloud
+  # RSA 3072 per NSM/NSA guidance; testing here before rolling out to all certs
+  privateKey:
+    algorithm: RSA
+    size: 3072
+    rotationPolicy: Always
   issuerRef:
     name: zerossl-dis-tls-cert
     kind: ClusterIssuer
