@@ -17,9 +17,7 @@ Deploys the DIS Blob Operator, which manages Azure Blob Storage accounts and con
 | `DISBLOB_DEFAULT_REDUNDANCY` | `""` | No | Default of `spec.redundancy`. An empty value means that the operator uses its built-in default |
 | `DISBLOB_MAX_ACCOUNTS_PER_NAMESPACE` | `""` | No | Limit of storage accounts in one product namespace. An empty value means that the operator uses its built-in default |
 
-The Flux Kustomization passes `DISBLOB_VPN_EXIT_NODE_SUBNET_ID`, `DISBLOB_BASE_TAGS`, `DISBLOB_DEFAULT_REDUNDANCY` and `DISBLOB_MAX_ACCOUNTS_PER_NAMESPACE` as YAML block scalars. Flux substitutes variables as text, so a plain JSON object, number or empty value is not a string and the Kustomization CRD refuses it. The operator receives these four values with a trailing newline, or empty.
-
-A cluster reads the seven required variables from the dis-system Key Vault. The `secrets` layer, or `multitenancy/secrets` on DIS core clusters, syncs them into the `dis-blob-vars` Secret. The Flux Kustomization for `.` or `multitenancy` reads that Secret with `postBuild.substituteFrom`. Every Key Vault secret in the table must exist, or the `ExternalSecret` fails to sync.
+The Flux Kustomization `dis-blob-operator` reads the seven required variables from the `dis-blob-vars` Secret with `postBuild.substituteFrom`. The `secrets` layer, or `multitenancy/secrets` on DIS core clusters, syncs that Secret from the dis-system Key Vault. Without the Secret, the Flux Kustomization fails. Every Key Vault secret in the table must exist, or the `ExternalSecret` fails to sync.
 
 | Key Vault secret | Variable |
 |------------------|----------|
@@ -31,7 +29,9 @@ A cluster reads the seven required variables from the dis-system Key Vault. The 
 | `dis-blob-disblob-aks-subnet-ids` | `DISBLOB_AKS_SUBNET_IDS` |
 | `dis-blob-disblob-base-tags` | `DISBLOB_BASE_TAGS` |
 
-The Secret does not hold `DISBLOB_VPN_EXIT_NODE_SUBNET_ID`, `DISBLOB_DEFAULT_REDUNDANCY` or `DISBLOB_MAX_ACCOUNTS_PER_NAMESPACE`. Terraform writes no Key Vault secret for an empty value, so these secrets are missing on a cluster that does not set them, and one missing secret stops the whole `ExternalSecret`. Pass them with `postBuild.substitute` when a cluster sets them.
+The Secret does not hold `DISBLOB_VPN_EXIT_NODE_SUBNET_ID`, `DISBLOB_DEFAULT_REDUNDANCY` or `DISBLOB_MAX_ACCOUNTS_PER_NAMESPACE`. Terraform writes no Key Vault secret for an empty value, so these secrets are missing on a cluster that does not set them, and one missing secret stops the whole `ExternalSecret`. Set them with `postBuild.substitute` on the Flux Kustomization that applies this package. That Kustomization must set at least one variable. With no variables, Flux substitutes nothing, and the three defaults stay in the manifest as text.
+
+These three values are YAML block scalars in `base/flux-kustomize.yaml`. Flux substitutes variables as text, so a plain number or empty value is not a string, and the Kustomization CRD refuses it. Flux removes the newline of the block scalar before the operator gets the value.
 
 ## Layers
 
@@ -39,5 +39,5 @@ The Secret does not hold `DISBLOB_VPN_EXIT_NODE_SUBNET_ID`, `DISBLOB_DEFAULT_RED
 |------|-------------|
 | `.` | The operator OCIRepository and its Flux Kustomization, in `flux-system` |
 | `multitenancy` | Same resources as `.`, moved to `platform-system` |
-| `secrets` | `ExternalSecret` in `flux-system` that reads the required variables from `dis-system-store` (`oci/external-secrets-operator` `adminservices/post-deploy` or `apps/post-deploy`). The `.` layer depends on it for `substituteFrom`. Apply this layer first |
-| `multitenancy/secrets` | Same `ExternalSecret` as `secrets`, moved to `platform-system`, where `dis-system-store` is on DIS core clusters (`oci/external-secrets-operator` `multitenancy/post-deploy`). The `multitenancy` layer depends on it for `substituteFrom`. Apply this layer first |
+| `secrets` | `ExternalSecret` in `flux-system` that writes the `dis-blob-vars` Secret from `dis-system-store` (`oci/external-secrets-operator` `adminservices/post-deploy` or `apps/post-deploy`). The Flux Kustomization in `.` reads that Secret. Apply this layer first |
+| `multitenancy/secrets` | Same `ExternalSecret` as `secrets`, moved to `platform-system`, where `dis-system-store` is on DIS core clusters (`oci/external-secrets-operator` `multitenancy/post-deploy`). The Flux Kustomization in `multitenancy` reads that Secret. Apply this layer first |
