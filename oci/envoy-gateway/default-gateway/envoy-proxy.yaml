@@ -486,8 +486,11 @@ spec:
         #
         # TLS: negotiated cipher, version and curve per downstream handshake.
         # Gate for an explicit cipher list: legacy suites must be at zero.
+        # [.] not \.: Envoy Gateway renders regexes with Go's js escaper, which
+        # doubles every backslash, so `\.` never matched. Envoy's built-in tags
+        # turn the value into an envoy.ssl_cipher/_version/_curve label.
         - type: RegularExpression
-          value: 'listener\..*\.ssl\.(ciphers|versions|curves)\..*'
+          value: 'listener[.].*[.]ssl[.](ciphers|versions|curves)[.].*'
         # HTTP/2 limits: protocol mix, streams refused or reset by Envoy, flood
         # protection closing connections, and reads paused by flow control.
         - type: Suffix
