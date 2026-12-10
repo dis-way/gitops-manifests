@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.1](https://github.com/dis-way/gitops-manifests/compare/oci-envoy-gateway-v4.2.0...oci-envoy-gateway-v4.2.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **envoy-gateway:** export TLS cipher/version/curve stats as labels ([#2689](https://github.com/dis-way/gitops-manifests/issues/2689)) ([c69d974](https://github.com/dis-way/gitops-manifests/commit/c69d974e33ab25fefb547db8593c9fba40632aa9))
+
 ## [4.2.0](https://github.com/dis-way/gitops-manifests/compare/oci-envoy-gateway-v4.1.1...oci-envoy-gateway-v4.2.0) (2026-11-26)
 
 
