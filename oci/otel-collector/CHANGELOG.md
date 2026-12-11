@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.4.0](https://github.com/dis-way/gitops-manifests/compare/oci-otel-collector-v2.3.1...oci-otel-collector-v2.4.0) (2026-12-11)
+
+
+### Features
+
+* **otel-collector:** forward Traefik metrics to Altinn Studio in apps clusters ([#2696](https://github.com/dis-way/gitops-manifests/issues/2696)) ([8a75379](https://github.com/dis-way/gitops-manifests/commit/8a753791023e2575baf890c6dbe27b81948de073))
+
+
+### Dependency Updates
+
+* update ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib docker tag to v0.167.0 ([#2697](https://github.com/dis-way/gitops-manifests/issues/2697)) ([f79981a](https://github.com/dis-way/gitops-manifests/commit/f79981acd7079e6123aad6969e65982c00bfe5b1))
+
 ## [2.3.1](https://github.com/dis-way/gitops-manifests/compare/oci-otel-collector-v2.3.0...oci-otel-collector-v2.3.1) (2026-12-01)
 
 
