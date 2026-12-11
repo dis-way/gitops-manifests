@@ -36,7 +36,7 @@
   "oci/linkerd": "2.16.0",
   "oci/opencost": "0.2.18",
   "oci/otel-collector": "2.3.1",
-  "oci/otel-operator": "2.0.2",
+  "oci/otel-operator": "2.0.3",
   "oci/platform-system": "1.2.1",
   "oci/tailscale-subnet-router": "2.0.5",
   "oci/traefik": "3.20.0",
