@@ -6,18 +6,22 @@ metadata:
 spec:
   config:
     processors:
-      # Keep only Traefik's spans for Altinn Studio.
+      # Keep only Traefik's spans and metrics for Altinn Studio.
       filter/studio-traefik:
         error_mode: ignore
         traces:
           span:
             - resource.attributes["service.name"] != "traefik"
+        metrics:
+          metric:
+            - resource.attributes["service.name"] != "traefik"
     exporters:
       # Altinn Studio's collector in runtime-obs. A slow or unavailable
       # otel-router must not hold up the otlp receiver: the batch processor in
-      # front of this exporter accepts spans without waiting for the export, and
-      # the queue drops spans instead of blocking once it is full. The queue is
-      # counted in spans and kept small, so an outage costs little memory.
+      # front of this exporter accepts data without waiting for the export, and
+      # the queue drops data instead of blocking once it is full. The queue is
+      # counted in spans or data points and kept small, so an outage costs
+      # little memory.
       otlp/studio:
         endpoint: otel-router.runtime-obs.svc.cluster.local:4317
         tls:
@@ -38,6 +42,11 @@ spec:
         # the original attributes. k8sattributes adds k8s.pod.uid, which
         # otel-router cannot tell from a connection that comes through Linkerd.
         traces/studio:
+          receivers: [otlp]
+          processors: [memory_limiter, filter/studio-traefik, resourcedetection/aks, k8sattributes, batch]
+          exporters: [otlp/studio]
+        # Same as traces/studio: OTLP only, before transform/metrics renames.
+        metrics/studio:
           receivers: [otlp]
           processors: [memory_limiter, filter/studio-traefik, resourcedetection/aks, k8sattributes, batch]
           exporters: [otlp/studio]
