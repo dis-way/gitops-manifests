@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/dis-way/gitops-manifests/compare/oci-azure-service-operator-v1.5.2...oci-azure-service-operator-v1.6.0) (2026-12-11)
+
+
+### Features
+
+* **azure-service-operator:** cover storage.azure.com and admit dis-blob-operator in the ASO write policy ([#2684](https://github.com/dis-way/gitops-manifests/issues/2684)) ([8adce09](https://github.com/dis-way/gitops-manifests/commit/8adce09943a74e6e7b155e9950531b0d2b6ddb2c))
+
 ## [1.5.2](https://github.com/dis-way/gitops-manifests/compare/oci-azure-service-operator-v1.5.1...oci-azure-service-operator-v1.5.2) (2026-12-03)
 
 
