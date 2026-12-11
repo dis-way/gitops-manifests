@@ -13,7 +13,7 @@ spec:
         name: prometheus-community
         namespace: monitoring
       # renovate: datasource=helm registryUrl=https://prometheus-community.github.io/helm-charts packageName=prometheus-blackbox-exporter
-      version: 12.0.0
+      version: 12.1.1
   interval: 1h
   timeout: 15m
   install:
