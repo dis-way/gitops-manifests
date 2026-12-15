@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.27.0](https://github.com/dis-way/gitops-manifests/compare/oci-dis-tls-cert-v2.26.2...oci-dis-tls-cert-v2.27.0) (2026-12-15)
+
+
+### Features
+
+* **dis-tls-cert:** issue ttd.apps.at22.altinn.cloud with RSA 3072 key ([#2756](https://github.com/dis-way/gitops-manifests/issues/2756)) ([b8401e1](https://github.com/dis-way/gitops-manifests/commit/b8401e1a11ecde9a96c675ffc8b713580db4c494))
+
 ## [2.26.2](https://github.com/dis-way/gitops-manifests/compare/oci-dis-tls-cert-v2.26.1...oci-dis-tls-cert-v2.26.2) (2026-12-15)
 
 
