@@ -1,7 +1,7 @@
-# Envoy Gateway CRDs v1.10.0
+# Envoy Gateway CRDs v1.10.1
 # Generated file - do not edit.
-# Source: https://github.com/envoyproxy/gateway/releases/download/v1.10.0/envoy-gateway-crds.yaml
-# Digest: sha256:c3cdee42c9224968d2d3174da16cdb3260711b15355be651fe7b25031e4006b5 (verified against the GitHub release asset API)
+# Source: https://github.com/envoyproxy/gateway/releases/download/v1.10.1/envoy-gateway-crds.yaml
+# Digest: sha256:c312f475e7662dc8cc2c29f2d3cf23f7711bec6432e20026b7ab62d697bd8757 (verified against the GitHub release asset API)
 # Refresh with: oci/envoy-gateway-crds/scripts/update-crds.sh
 ---
 # Source: gateway-crds-helm/templates/generated/gateway.envoyproxy.io_backends.yaml
@@ -24251,7 +24251,7 @@ spec:
                             items:
                               format: cidr
                               type: string
-                            maxItems: 64
+                            maxItems: 512
                             type: array
                           name:
                             description: |-
