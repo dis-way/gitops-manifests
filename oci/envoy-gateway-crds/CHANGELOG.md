@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/dis-way/gitops-manifests/compare/oci-envoy-gateway-crds-v1.1.0...oci-envoy-gateway-crds-v1.1.1) (2026-12-15)
+
+
+### Dependency Updates
+
+* update envoy gateway to v1.10.1 ([#2712](https://github.com/dis-way/gitops-manifests/issues/2712)) ([edd5678](https://github.com/dis-way/gitops-manifests/commit/edd56785a8a14b1f30a49cf8ff1c2794d051d966))
+
 ## [1.1.0](https://github.com/dis-way/gitops-manifests/compare/oci-envoy-gateway-crds-v1.0.3...oci-envoy-gateway-crds-v1.1.0) (2026-11-26)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.6](https://github.com/dis-way/gitops-manifests/compare/oci-grafana-public-v1.1.5...oci-grafana-public-v1.1.6) (2026-12-15)
+
+
+### Dependency Updates
+
+* update docker.io/grafana/grafana docker tag to v13.4.0 ([#2686](https://github.com/dis-way/gitops-manifests/issues/2686)) ([cf1359b](https://github.com/dis-way/gitops-manifests/commit/cf1359bba2f64abfb8b96cf1ed4e84fc948fe0e7))
+
 ## [1.1.5](https://github.com/dis-way/gitops-manifests/compare/oci-grafana-public-v1.1.4...oci-grafana-public-v1.1.5) (2026-12-02)
 
 
