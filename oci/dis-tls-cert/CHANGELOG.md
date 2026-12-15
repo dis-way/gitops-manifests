@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.26.2](https://github.com/dis-way/gitops-manifests/compare/oci-dis-tls-cert-v2.26.1...oci-dis-tls-cert-v2.26.2) (2026-12-15)
+
+
+### Dependency Updates
+
+* update mcr.microsoft.com/azure-cli docker tag to v2.94.1 ([#2677](https://github.com/dis-way/gitops-manifests/issues/2677)) ([572b670](https://github.com/dis-way/gitops-manifests/commit/572b670d465622d2148468107562d05cd7642ced))
+
 ## [2.26.1](https://github.com/dis-way/gitops-manifests/compare/oci-dis-tls-cert-v2.26.0...oci-dis-tls-cert-v2.26.1) (2026-12-02)
 
 
