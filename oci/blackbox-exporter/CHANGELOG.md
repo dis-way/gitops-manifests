@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.3](https://github.com/dis-way/gitops-manifests/compare/oci-blackbox-exporter-v0.11.2...oci-blackbox-exporter-v0.11.3) (2026-12-15)
+
+
+### Dependency Updates
+
+* update helm release prometheus-blackbox-exporter to v12.1.1 ([#2683](https://github.com/dis-way/gitops-manifests/issues/2683)) ([a0e174b](https://github.com/dis-way/gitops-manifests/commit/a0e174b9e2212c28f36a61aec0a3ea5f2a9fce3c))
+
 ## [0.11.2](https://github.com/dis-way/gitops-manifests/compare/oci-blackbox-exporter-v0.11.1...oci-blackbox-exporter-v0.11.2) (2026-12-02)
 
 

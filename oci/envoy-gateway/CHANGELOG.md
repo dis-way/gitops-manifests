@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.2](https://github.com/dis-way/gitops-manifests/compare/oci-envoy-gateway-v4.2.1...oci-envoy-gateway-v4.2.2) (2026-12-15)
+
+
+### Dependency Updates
+
+* update envoy gateway to v1.10.1 ([#2712](https://github.com/dis-way/gitops-manifests/issues/2712)) ([edd5678](https://github.com/dis-way/gitops-manifests/commit/edd56785a8a14b1f30a49cf8ff1c2794d051d966))
+
 ## [4.2.1](https://github.com/dis-way/gitops-manifests/compare/oci-envoy-gateway-v4.2.0...oci-envoy-gateway-v4.2.1) (2026-12-10)
 
 
