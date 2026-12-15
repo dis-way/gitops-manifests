@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.3](https://github.com/dis-way/gitops-manifests/compare/oci-headplane-v1.6.2...oci-headplane-v1.6.3) (2026-12-15)
+
+
+### Dependency Updates
+
+* update tale/headplane docker tag to v0.8.3 ([#2718](https://github.com/dis-way/gitops-manifests/issues/2718)) ([ff20ac8](https://github.com/dis-way/gitops-manifests/commit/ff20ac8fec6af447ca9ac687e831ec865d63c53a))
+
 ## [1.6.2](https://github.com/dis-way/gitops-manifests/compare/oci-headplane-v1.6.1...oci-headplane-v1.6.2) (2026-10-28)
 
 
