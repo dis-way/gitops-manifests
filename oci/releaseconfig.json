@@ -299,9 +299,9 @@
     "at_ring1": "2.0.6",
     "at_ring2": "2.0.6",
     "tt_ring1": "2.0.6",
-    "tt_ring2": "2.0.5",
-    "prod_ring1": "2.0.5",
-    "prod_ring2": "2.0.5"
+    "tt_ring2": "2.0.6",
+    "prod_ring1": "2.0.6",
+    "prod_ring2": "2.0.6"
   },
   "dis-cache": {
     "at_ring1": "0.2.9",
