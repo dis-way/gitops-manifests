@@ -31,7 +31,7 @@
   "oci/http-redirect": "1.1.0",
   "oci/kro": "0.2.1",
   "oci/kube-state-metrics": "1.2.10",
-  "oci/kyverno-policies": "1.4.6",
+  "oci/kyverno-policies": "1.5.0",
   "oci/kyverno": "1.3.8",
   "oci/lakmus": "1.1.6",
   "oci/linkerd": "2.16.0",
