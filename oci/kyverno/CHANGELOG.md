@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.8](https://github.com/dis-way/gitops-manifests/compare/oci-kyverno-v1.3.7...oci-kyverno-v1.3.8) (2026-12-16)
+
+
+### Bug Fixes
+
+* **kyverno:** apply the webhook namespace exclusions ([#2763](https://github.com/dis-way/gitops-manifests/issues/2763)) ([9e1ba1f](https://github.com/dis-way/gitops-manifests/commit/9e1ba1facd2c87f055096bcec4f6b45af3aeea40))
+
 ## [1.3.7](https://github.com/dis-way/gitops-manifests/compare/oci-kyverno-v1.3.6...oci-kyverno-v1.3.7) (2026-12-02)
 
 
