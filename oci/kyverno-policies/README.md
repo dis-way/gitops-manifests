@@ -14,7 +14,7 @@ This package has no variables.
 | `apps` | Same as `base` |
 | `multitenancy` | Flux resources in `platform-system`, and the policies in `Enforce` mode |
 
-The policies apply to all namespaces except `kube-system`, `flux-system` and `kyverno`. New exceptions go in `base/exceptions` and must use the `policies.kyverno.io/v1` API.
+The policies are not enforced in `kube-system`, `kube-public`, `kube-node-lease`, `flux-system`, `linkerd` and `kyverno`. New exceptions go in `base/exceptions` and must use the `policies.kyverno.io/v1` API.
 
 ## Checking policy results
 
