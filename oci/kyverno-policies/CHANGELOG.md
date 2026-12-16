@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/dis-way/gitops-manifests/compare/oci-kyverno-policies-v1.4.6...oci-kyverno-policies-v1.5.0) (2026-12-16)
+
+
+### Features
+
+* **kyverno-policies:** enforce baseline policies in multitenancy clusters ([#2761](https://github.com/dis-way/gitops-manifests/issues/2761)) ([2933599](https://github.com/dis-way/gitops-manifests/commit/2933599d1dd8917fdd6221d0f50a61187f1ff5f0))
+
 ## [1.4.6](https://github.com/dis-way/gitops-manifests/compare/oci-kyverno-policies-v1.4.5...oci-kyverno-policies-v1.4.6) (2026-12-02)
 
 
