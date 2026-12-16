@@ -4,3 +4,5 @@ metadata:
   name: kyverno
   labels:
     config.linkerd.io/admission-webhooks: disabled
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
