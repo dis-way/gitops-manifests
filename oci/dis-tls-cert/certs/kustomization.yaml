@@ -1,6 +1,8 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
+  - ilag.digdir.no.yaml
+  - ilag.digdir.no-push.yaml
   - star.prod.dis.altinn.cloud.yaml
   - star.prod.dis.altinn.cloud-push.yaml
   - star.tt02.dis.altinn.cloud.yaml
