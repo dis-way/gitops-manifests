@@ -13,7 +13,7 @@ spec:
         name: valkey
         namespace: envoy-valkey
       # renovate: datasource=helm registryUrl=https://valkey.io/valkey-helm/ packageName=valkey
-      version: 0.12.1
+      version: 1.1.1
   releaseName: valkey
   install:
     crds: Skip
@@ -23,8 +23,11 @@ spec:
   values:
     global:
       imageRegistry: altinncr.azurecr.io/docker.io
+    # Chart 1.x defaults to Recreate for RWO volumes. Without persistence that
+    # only adds a Valkey gap (rate limiting fails open) on every rollout.
+    deploymentStrategy: RollingUpdate
     podAnnotations:
-      # The chart mounts valkey-data as an emptyDir (dataStorage.enabled: false),
+      # The chart mounts valkey-data as an emptyDir (persistence.enabled: false),
       # which otherwise blocks cluster autoscaler scale-down.
       cluster-autoscaler.kubernetes.io/safe-to-evict: "true"
     resources:
