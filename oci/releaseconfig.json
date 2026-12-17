@@ -309,7 +309,7 @@
     "tt_ring1": "0.2.9",
     "tt_ring2": "0.2.9",
     "prod_ring1": "0.2.9",
-    "prod_ring2": "0.2.8"
+    "prod_ring2": "0.2.9"
   },
   "workload-identity-serviceaccount": {
     "at_ring1": "1.0.0",
