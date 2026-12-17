@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.7](https://github.com/dis-way/gitops-manifests/compare/oci-grafana-public-v1.1.6...oci-grafana-public-v1.1.7) (2026-12-17)
+
+
+### Dependency Updates
+
+* update dependency grafana/azure-prometheus-datasource to v2 ([#2676](https://github.com/dis-way/gitops-manifests/issues/2676)) ([3394927](https://github.com/dis-way/gitops-manifests/commit/33949278af98bcb0c4fad6957ca84b48fda5bba4))
+
 ## [1.1.6](https://github.com/dis-way/gitops-manifests/compare/oci-grafana-public-v1.1.5...oci-grafana-public-v1.1.6) (2026-12-15)
 
 
