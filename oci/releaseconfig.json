@@ -193,7 +193,7 @@
   },
   "kyverno-policies": {
     "at_ring1": "1.5.0",
-    "at_ring2": "1.4.6",
+    "at_ring2": "1.5.0",
     "tt_ring1": "1.4.6",
     "tt_ring2": "1.4.6",
     "prod_ring1": "1.4.6",
