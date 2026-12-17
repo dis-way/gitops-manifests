@@ -21,16 +21,20 @@ spec:
       retries: 5
   upgrade:
     crds: CreateReplace
+    # A rollback runs an older operator on the newer CRDs and migrated state.
     remediation:
-      retries: 5
+      retries: 0
+      remediateLastFailure: false
   values:
     image:
       registry: altinncr.azurecr.io
       repository: ghcr.io/valkey-io/valkey-operator
     manager:
       defaultImages:
-        valkey: altinncr.azurecr.io/docker.io/valkey/valkey:9.0.0
-        exporter: altinncr.azurecr.io/docker.io/oliver006/redis_exporter:v1.88.0
+        # renovate: datasource=docker depName=valkey/valkey
+        valkey: altinncr.azurecr.io/docker.io/valkey/valkey:9.2.2
+        # renovate: datasource=docker depName=oliver006/redis_exporter
+        exporter: altinncr.azurecr.io/docker.io/oliver006/redis_exporter:v1.100.0
     metrics:
       serviceMonitor:
         enabled: true
