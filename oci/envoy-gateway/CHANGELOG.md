@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.3](https://github.com/dis-way/gitops-manifests/compare/oci-envoy-gateway-v4.2.2...oci-envoy-gateway-v4.2.3) (2026-12-17)
+
+
+### Dependency Updates
+
+* update helm release valkey to v1 ([#2604](https://github.com/dis-way/gitops-manifests/issues/2604)) ([a8b50f9](https://github.com/dis-way/gitops-manifests/commit/a8b50f9266e6ec682032dcadb5cf4ebb60a3a9a4))
+
 ## [4.2.2](https://github.com/dis-way/gitops-manifests/compare/oci-envoy-gateway-v4.2.1...oci-envoy-gateway-v4.2.2) (2026-12-15)
 
 
