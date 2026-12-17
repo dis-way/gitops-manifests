@@ -12,7 +12,7 @@ spec:
         name: valkey-operator
         namespace: valkey-operator-system
       # renovate: datasource=docker depName=ghcr.io/valkey-io/valkey-helm/valkey-operator versioning=semver
-      version: 0.5.0
+      version: 0.10.1
   interval: 1h
   timeout: 5m
   install:
@@ -27,6 +27,10 @@ spec:
     image:
       registry: altinncr.azurecr.io
       repository: ghcr.io/valkey-io/valkey-operator
+    manager:
+      defaultImages:
+        valkey: altinncr.azurecr.io/docker.io/valkey/valkey:9.0.0
+        exporter: altinncr.azurecr.io/docker.io/oliver006/redis_exporter:v1.88.0
     metrics:
       serviceMonitor:
         enabled: true
