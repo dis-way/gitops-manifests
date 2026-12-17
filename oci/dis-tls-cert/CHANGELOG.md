@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.28.0](https://github.com/dis-way/gitops-manifests/compare/oci-dis-tls-cert-v2.27.0...oci-dis-tls-cert-v2.28.0) (2026-12-17)
+
+
+### Features
+
+* **dis-tls-cert:** add ilag.digdir.no certificate ([#2792](https://github.com/dis-way/gitops-manifests/issues/2792)) ([539eecc](https://github.com/dis-way/gitops-manifests/commit/539eecca6fbe47a4bbd84cce91ae858103b41ce8))
+
 ## [2.27.0](https://github.com/dis-way/gitops-manifests/compare/oci-dis-tls-cert-v2.26.2...oci-dis-tls-cert-v2.27.0) (2026-12-15)
 
 
