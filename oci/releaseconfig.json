@@ -186,7 +186,7 @@
   "kyverno": {
     "at_ring1": "1.3.8",
     "at_ring2": "1.3.8",
-    "tt_ring1": "1.3.7",
+    "tt_ring1": "1.3.8",
     "tt_ring2": "1.3.7",
     "prod_ring1": "1.3.7",
     "prod_ring2": "1.3.7"
