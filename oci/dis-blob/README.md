@@ -14,6 +14,7 @@ Deploys the DIS Blob Operator, which manages Azure Blob Storage accounts and con
 | `DISBLOB_AKS_SUBNET_IDS` | - | Yes | Comma-separated AKS subnet ARM IDs that the storage account firewall allows |
 | `DISBLOB_VPN_EXIT_NODE_SUBNET_ID` | `""` | No | Subnet ARM ID of the VPN exit node that the storage account firewall allows. Empty when the cluster has no VPN exit node subnet |
 | `DISBLOB_BASE_TAGS` | - | Yes | Platform tags for the Azure resources, as a JSON object, for example `{}` |
+| `DISBLOB_WRITER_ROLE_DEFINITION_ID` | - | Yes | GUID of the custom Azure role for the `writer` role on a container: Storage Blob Data Contributor without the delete of a container. Lower-case GUID, not the ARM ID. A later operator release reads this value. Until then, the operator does not use it |
 | `DISBLOB_DEFAULT_REDUNDANCY` | `""` | No | Default of `spec.redundancy`. An empty value means that the operator uses its built-in default |
 | `DISBLOB_MAX_ACCOUNTS_PER_NAMESPACE` | `""` | No | Limit of storage accounts in one product namespace. An empty value means that the operator uses its built-in default |
 
@@ -28,6 +29,7 @@ The Flux Kustomization `dis-blob-operator` reads every variable from two Secrets
 | `dis-blob-disblob-env` | `DISBLOB_ENV` | `dis-blob-vars` | Yes |
 | `dis-blob-disblob-aks-subnet-ids` | `DISBLOB_AKS_SUBNET_IDS` | `dis-blob-vars` | Yes |
 | `dis-blob-disblob-base-tags` | `DISBLOB_BASE_TAGS` | `dis-blob-vars` | Yes |
+| `dis-blob-disblob-writer-role-definition-id` | `DISBLOB_WRITER_ROLE_DEFINITION_ID` | `dis-blob-vars` | Yes |
 | `dis-blob-disblob-vpn-exit-node-subnet-id` | `DISBLOB_VPN_EXIT_NODE_SUBNET_ID` | `dis-blob-optional-vars` | No |
 | `dis-blob-disblob-default-redundancy` | `DISBLOB_DEFAULT_REDUNDANCY` | `dis-blob-optional-vars` | No |
 | `dis-blob-disblob-max-accounts-per-namespace` | `DISBLOB_MAX_ACCOUNTS_PER_NAMESPACE` | `dis-blob-optional-vars` | No |
