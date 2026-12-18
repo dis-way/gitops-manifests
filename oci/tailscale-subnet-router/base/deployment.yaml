@@ -33,7 +33,7 @@ spec:
       containers:
         - name: tailscale
           # renovate: datasource=docker depName=tailscale/tailscale
-          image: altinncr.azurecr.io/docker.io/tailscale/tailscale:v1.106.5
+          image: altinncr.azurecr.io/docker.io/tailscale/tailscale:v1.106.6
           env:
             - name: TS_AUTHKEY
               valueFrom:
