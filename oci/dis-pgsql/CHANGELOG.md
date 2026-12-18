@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/dis-way/gitops-manifests/compare/oci-dis-pgsql-v0.3.5...oci-dis-pgsql-v0.4.0) (2026-12-18)
+
+
+### Features
+
+* **dis-pgsql:** read DISPG_BACKUP_POLICY_ID from an optional Key Vault secret ([#2808](https://github.com/dis-way/gitops-manifests/issues/2808)) ([cbb5684](https://github.com/dis-way/gitops-manifests/commit/cbb568463ed0d21376954b216c896955fad42eea))
+
 ## [0.3.5](https://github.com/dis-way/gitops-manifests/compare/oci-dis-pgsql-v0.3.4...oci-dis-pgsql-v0.3.5) (2026-12-07)
 
 
