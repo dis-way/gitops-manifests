@@ -12,7 +12,7 @@ spec:
         name: valkey-operator
         namespace: valkey-operator-system
       # renovate: datasource=docker depName=ghcr.io/valkey-io/valkey-helm/valkey-operator versioning=semver
-      version: 0.5.0
+      version: 0.10.1
   interval: 1h
   timeout: 5m
   install:
@@ -21,12 +21,20 @@ spec:
       retries: 5
   upgrade:
     crds: CreateReplace
+    # A rollback runs an older operator on the newer CRDs and migrated state.
     remediation:
-      retries: 5
+      retries: 0
+      remediateLastFailure: false
   values:
     image:
       registry: altinncr.azurecr.io
       repository: ghcr.io/valkey-io/valkey-operator
+    manager:
+      defaultImages:
+        # renovate: datasource=docker depName=valkey/valkey
+        valkey: altinncr.azurecr.io/docker.io/valkey/valkey:9.2.2
+        # renovate: datasource=docker depName=oliver006/redis_exporter
+        exporter: altinncr.azurecr.io/docker.io/oliver006/redis_exporter:v1.100.0
     metrics:
       serviceMonitor:
         enabled: true
