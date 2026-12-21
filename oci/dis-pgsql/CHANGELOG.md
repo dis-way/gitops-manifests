@@ -7,6 +7,11 @@
 
 * **dis-pgsql:** read DISPG_BACKUP_POLICY_ID from an optional Key Vault secret ([#2808](https://github.com/dis-way/gitops-manifests/issues/2808)) ([cbb5684](https://github.com/dis-way/gitops-manifests/commit/cbb568463ed0d21376954b216c896955fad42eea))
 
+
+### Dependency Updates
+
+* update ghcr.io/altinn/altinn-platform/dis-pgsql-operator docker tag to v0.16.0 ([#2811](https://github.com/dis-way/gitops-manifests/issues/2811)) ([982d711](https://github.com/dis-way/gitops-manifests/commit/982d711bfe57090ce076834f1b5009a89554cf79))
+
 ## [0.3.5](https://github.com/dis-way/gitops-manifests/compare/oci-dis-pgsql-v0.3.4...oci-dis-pgsql-v0.3.5) (2026-12-07)
 
 
