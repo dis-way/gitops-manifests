@@ -35,7 +35,7 @@
   "oci/kyverno": "1.3.8",
   "oci/lakmus": "1.1.6",
   "oci/linkerd": "2.16.0",
-  "oci/opencost": "0.2.19",
+  "oci/opencost": "0.2.20",
   "oci/otel-collector": "2.4.0",
   "oci/otel-operator": "2.0.4",
   "oci/platform-system": "1.2.1",
