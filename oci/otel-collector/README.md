@@ -173,6 +173,7 @@ The `otel-collector` ServiceAccount carries Azure Workload Identity annotations 
 
 - **Key Vault access** — an `ExternalSecret` pulls the Application Insights connection string from Key Vault and mounts it as a Kubernetes Secret consumed by the collector.
 - **Azure Monitor Workspace** — the `azureauth` extension uses the federated token to authenticate Prometheus remote write requests.
+- **Azure Monitor metrics** (`adminservices` only) — the `azure_monitor` receiver uses the same extension to read the metrics of the DIS DB servers (see *DIS DB Server Metrics*).
 
 ### Linkerd Integration
 
@@ -251,6 +252,30 @@ The collector runs as one replica because every span of a trace must reach the s
 
 The sampling hint is propagated via the `dis.otel/sampling` label on the Deployment, read by the `k8sattributes` processor and promoted to a span attribute by `transform/dis`.
 
+### DIS DB Server Metrics
+
+The `adminservices` overlay adds the `azure_monitor` receiver. Every 60 seconds it reads Azure Monitor metrics of the DIS DB servers (Azure Database for PostgreSQL flexible servers) and sends them through the metrics pipeline to the Azure Monitor Workspace. Azure cannot export these metrics to a workspace itself.
+
+| Azure metric | Aggregations | Series in the workspace start with |
+|--------------|--------------|-----------------------------------|
+| `active_connections` | Average, Maximum | `azure_active_connections_average`, `azure_active_connections_maximum` |
+| `cpu_percent` | Average | `azure_cpu_percent_average` |
+| `is_db_alive` | Maximum | `azure_is_db_alive_maximum` |
+| `memory_percent` | Average | `azure_memory_percent_average` |
+| `storage_percent` | Maximum | `azure_storage_percent_maximum` |
+
+The remote write exporter can add a unit suffix to a name. The labels `name` and `resource_group` identify the server.
+
+The receiver has no subscription or resource group in its configuration. It finds each server that the collector identity can read, so the role assignment of the identity is the switch. The identity needs these actions on the resource group of the servers:
+
+- `Microsoft.DBforPostgreSQL/flexibleServers/read`
+- `Microsoft.Insights/metricDefinitions/read`
+- `Microsoft.Insights/metrics/read`
+
+Without the role assignment, the receiver finds no server and sends nothing. The receiver reads the list of servers again every 30 minutes, so a new server or a new role assignment can take that long to show.
+
+`max_connections` is not collected. Azure reports it every 30 minutes and the receiver keeps the Azure timestamp, so the workspace can reject the sample as too old.
+
 ## Variables
 
 | Variable | Default | Required | Description |
@@ -268,4 +293,4 @@ The sampling hint is propagated via the `dis.otel/sampling` label on the Deploym
 | `multitenancy` | Includes `base` + `policies`; entry point for Flux multitenancy deployments |
 | `apps` | Extends `base` with the `traces/studio` and `metrics/studio` pipelines forwarding Traefik spans and metrics to Altinn Studio (see *Studio Traefik Forwarding*), and syncs the App Insights connection string into `flux-system` |
 | `policies` | Linkerd `Server` resources opening OTLP ports 4317 and 4318 to cluster-wide traffic |
-| `adminservices` | Overlay that extends the collector with a `prometheus/headscale` receiver scraping Headscale metrics |
+| `adminservices` | Overlay that extends the collector with a `prometheus/headscale` receiver scraping Headscale metrics and an `azure_monitor` receiver reading the metrics of the DIS DB servers |
