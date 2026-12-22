@@ -331,7 +331,7 @@
       "groupSlug": "envoy-gateway"
     },
     {
-      "description": "The Traefik image is pinned on top of chart 42.x, which stops at v3.7.20. Keep it on v3.7.x patches: v3.8 comes with chart 43.x, which needs Gateway API v1.7.0. Remove the pin and this rule when moving to chart 43.x",
+      "description": "The Traefik image is pinned on top of chart 42.x, which stops at v3.7.20. Keep it on v3.7.x patches: chart 43.x ships Traefik v3.8, which needs Gateway API v1.7.0 CRDs. Remove the pin and this rule when moving to chart 43.x",
       "matchDatasources": [
         "docker"
       ],
@@ -352,7 +352,7 @@
         "major"
       ],
       "prBodyNotes": [
-        "⚠️ `oci/traefik/base/helmrelease.yaml` pins `values.image.tag` to a v3.7.x release. Remove that pin, and the Traefik image rule in `renovate.json`, in this PR so the chart's own appVersion is used. Chart 43.x installs Gateway API v1.7.0 CRDs: check that envoy-gateway supports them before merging."
+        "⚠️ `oci/traefik/base/helmrelease.yaml` pins `values.image.tag` to a v3.7.x release. Remove that pin, and the Traefik image rule in `renovate.json`, in this PR so the chart's own appVersion is used. Traefik v3.8 needs Gateway API v1.7.0 CRDs, which the chart does not install: bump `oci/gateway-api` to v1.7.0 first, once envoy-gateway supports it."
       ]
     }
   ]
