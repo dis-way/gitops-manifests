@@ -10,3 +10,10 @@ spec:
     stsIncludeSubdomains: true
     stsSeconds: 63072000
     stsPreload: true
+    # Security headers every Altinn app sets itself (Altinn/altinn-studio#22745). Every
+    # app's route references this middleware, so older apps get them too. Traefik
+    # replaces what the app sends. Routes that do not reference it do not get them.
+    frameDeny: true
+    contentTypeNosniff: true
+    customBrowserXSSValue: "0"
+    referrerPolicy: no-referrer
