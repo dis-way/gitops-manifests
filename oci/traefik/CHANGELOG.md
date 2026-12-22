@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.20.1](https://github.com/dis-way/gitops-manifests/compare/oci-traefik-v3.20.0...oci-traefik-v3.20.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **traefik:** pin the Traefik image to v3.7.23 ([#2841](https://github.com/dis-way/gitops-manifests/issues/2841)) ([40c3350](https://github.com/dis-way/gitops-manifests/commit/40c3350e79df66470d07cecbe3b2810530c095d3))
+
 ## [3.20.0](https://github.com/dis-way/gitops-manifests/compare/oci-traefik-v3.19.0...oci-traefik-v3.20.0) (2026-12-02)
 
 
