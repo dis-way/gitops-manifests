@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/dis-way/gitops-manifests/compare/oci-valkey-operator-v0.3.0...oci-valkey-operator-v0.4.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **valkey-operator:** upgrade valkey-operator to v0.10.0 (chart 0.10.1) ([#2796](https://github.com/dis-way/gitops-manifests/issues/2796))
+
+### Features
+
+* **valkey-operator:** upgrade valkey-operator to v0.10.0 (chart 0.10.1) ([#2796](https://github.com/dis-way/gitops-manifests/issues/2796)) ([b3fbaaf](https://github.com/dis-way/gitops-manifests/commit/b3fbaaf7961a6c590a8a4986de7934f4e9ced162))
+
 ## [0.3.0](https://github.com/dis-way/gitops-manifests/compare/oci-valkey-operator-v0.2.0...oci-valkey-operator-v0.3.0) (2026-09-16)
 
 
