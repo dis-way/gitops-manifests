@@ -289,10 +289,10 @@
   },
   "opencost": {
     "at_ring1": "0.2.20",
-    "at_ring2": "0.2.19",
-    "tt_ring1": "0.2.19",
-    "tt_ring2": "0.2.19",
-    "prod_ring1": "0.2.19",
+    "at_ring2": "0.2.20",
+    "tt_ring1": "0.2.20",
+    "tt_ring2": "0.2.20",
+    "prod_ring1": "0.2.20",
     "prod_ring2": "0.2.19"
   },
   "tailscale-subnet-router": {
