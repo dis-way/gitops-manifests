@@ -4,6 +4,8 @@ Deploys Traefik as the ingress controller for the Altinn platform via Flux HelmR
 
 Traefik's own CRDs (`traefik.io`, `hub.traefik.io`) are managed directly by the HelmRelease via `install/upgrade.crds: CreateReplace`. Gateway API CRDs are not: chart v41 dropped `crds/gateway-standard-install.yaml`, so they come from the `gateway-api` package instead.
 
+The Traefik image is pinned to a v3.7.x release (`values.image.tag`), ahead of the chart's appVersion. Chart 42.x, the last line that ships Traefik v3.7, stops at v3.7.20. Chart 43.x ships Traefik v3.8, which needs Gateway API v1.7.0 CRDs from `oci/gateway-api`, and envoy-gateway cannot take v1.7.0 yet. Renovate keeps the pin on v3.7.x patches. Remove the pin, and its rule in `renovate.json`, when moving to chart 43.x.
+
 ## Variables
 
 | Variable | Default | Required | Description |

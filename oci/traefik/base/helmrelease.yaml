@@ -27,6 +27,12 @@ spec:
   values:
     image:
       registry: altinncr.azurecr.io
+      # Chart 42.x stops at Traefik v3.7.20. Chart 43.x ships Traefik v3.8, which needs
+      # Gateway API v1.7.0 CRDs, and envoy-gateway cannot take v1.7.0 yet. Pin the latest
+      # v3.7.x for its security fixes.
+      # Remove this pin when moving to chart 43.x: it ships its own appVersion.
+      # renovate: datasource=docker depName=traefik
+      tag: v3.7.23
     deployment:
       replicas: 3
       labels:
