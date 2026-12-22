@@ -61,6 +61,17 @@
       ],
       "extractVersionTemplate": "^v(?<version>.+)$",
       "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Traefik image tag pinned in the traefik HelmRelease values, on top of the chart's appVersion. The image manager above expects a repo:tag value",
+      "managerFilePatterns": [
+        "/^oci\\/traefik\\/base\\/helmrelease\\.yaml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>docker) depName=(?<depName>\\S+)\\s*\\n\\s*tag:\\s*(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+      ],
+      "versioningTemplate": "semver"
     }
   ],
   "gitIgnoredAuthors": [
@@ -318,6 +329,31 @@
       ],
       "groupName": "envoy gateway",
       "groupSlug": "envoy-gateway"
+    },
+    {
+      "description": "The Traefik image is pinned on top of chart 42.x, which stops at v3.7.20. Keep it on v3.7.x patches: v3.8 comes with chart 43.x, which needs Gateway API v1.7.0. Remove the pin and this rule when moving to chart 43.x",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "traefik"
+      ],
+      "allowedVersions": "/^v3\\.7\\.\\d+$/"
+    },
+    {
+      "description": "Reminds the reviewer of a Traefik chart major update to drop the image pin that keeps Traefik on v3.7.x",
+      "matchDatasources": [
+        "helm"
+      ],
+      "matchPackageNames": [
+        "traefik"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "prBodyNotes": [
+        "⚠️ `oci/traefik/base/helmrelease.yaml` pins `values.image.tag` to a v3.7.x release. Remove that pin, and the Traefik image rule in `renovate.json`, in this PR so the chart's own appVersion is used. Chart 43.x installs Gateway API v1.7.0 CRDs: check that envoy-gateway supports them before merging."
+      ]
     }
   ]
 }
