@@ -293,7 +293,7 @@
     "tt_ring1": "0.2.20",
     "tt_ring2": "0.2.20",
     "prod_ring1": "0.2.20",
-    "prod_ring2": "0.2.19"
+    "prod_ring2": "0.2.20"
   },
   "tailscale-subnet-router": {
     "at_ring1": "2.0.7",
