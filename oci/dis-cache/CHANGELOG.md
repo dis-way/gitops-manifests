@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.11](https://github.com/dis-way/gitops-manifests/compare/oci-dis-cache-v0.2.10...oci-dis-cache-v0.2.11) (2026-12-23)
+
+
+### Dependency Updates
+
+* update ghcr.io/altinn/altinn-platform/dis-cache-operator docker tag to v0.6.0 ([#2854](https://github.com/dis-way/gitops-manifests/issues/2854)) ([14d7f1e](https://github.com/dis-way/gitops-manifests/commit/14d7f1e269d9b8c6eae5e26b956dd728f67824de))
+
 ## [0.2.10](https://github.com/dis-way/gitops-manifests/compare/oci-dis-cache-v0.2.9...oci-dis-cache-v0.2.10) (2026-12-17)
 
 
