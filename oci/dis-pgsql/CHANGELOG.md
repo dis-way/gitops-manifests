@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/dis-way/gitops-manifests/compare/oci-dis-pgsql-v0.4.0...oci-dis-pgsql-v0.4.1) (2026-12-23)
+
+
+### Dependency Updates
+
+* **dis-pgsql:** keep the Azure server of a deleted prod DatabaseServer (operator v0.17.0) ([#2865](https://github.com/dis-way/gitops-manifests/issues/2865)) ([eb191fb](https://github.com/dis-way/gitops-manifests/commit/eb191fb11eb42c7821f0ce007503c94e076c9f00))
+
 ## [0.4.0](https://github.com/dis-way/gitops-manifests/compare/oci-dis-pgsql-v0.3.5...oci-dis-pgsql-v0.4.0) (2026-12-21)
 
 
