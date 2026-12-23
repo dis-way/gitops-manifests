@@ -18,7 +18,7 @@ The policies are not enforced in `kube-system`, `kube-public`, `kube-node-lease`
 
 ## Flux tenant guard
 
-The `ValidatingPolicy` `flux-tenant-guard` (`multitenancy`) makes Flux apply every `Kustomization` and `HelmRelease` in a `product-*` namespace as the product's own ServiceAccount. There, each of them must set `spec.serviceAccountName`, must not set `spec.kubeConfig`, and must take its source from its own namespace. See `oci/flux-tenant-guard`, which has the same rules as a ValidatingAdmissionPolicy for the dis-edge clusters; keep the two in sync.
+The `ValidatingPolicy` `flux-tenant-guard` (`multitenancy`) makes Flux apply every `Kustomization` and `HelmRelease` in a `product-*` namespace as the product's own ServiceAccount. There, each of them must set `spec.serviceAccountName`, must not set `spec.kubeConfig`, and must take its source from its own namespace. The dis-edge clusters get the same rules as a ValidatingAdmissionPolicy from the package `oci/flux-tenant-guard`, added in [#2872](https://github.com/dis-way/gitops-manifests/pull/2872); keep the two in sync.
 
 - It runs in `Audit` mode, unlike the `baseline` policies. Switch `spec.validationActions` to `Deny` when the policy reports show no failure for `flux-tenant-guard`.
 - The `flux-system` `kustomize-controller` and `helm-controller` are exempt at admission, so they can still write finalizers on objects that predate the policy. The background scan has no requester, so it reports those objects too.
