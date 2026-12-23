@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.21.0](https://github.com/dis-way/gitops-manifests/compare/oci-traefik-v3.20.1...oci-traefik-v3.21.0) (2026-12-23)
+
+
+### Features
+
+* **traefik:** set the apps' security headers in the default hsts-header ([#2851](https://github.com/dis-way/gitops-manifests/issues/2851)) ([1a1a4a5](https://github.com/dis-way/gitops-manifests/commit/1a1a4a51b3d0eb8442f4ef1405daf501516fc809))
+
 ## [3.20.1](https://github.com/dis-way/gitops-manifests/compare/oci-traefik-v3.20.0...oci-traefik-v3.20.1) (2026-12-22)
 
 
