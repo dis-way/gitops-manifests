@@ -20,7 +20,40 @@ spec:
               static_configs:
                 - targets:
                     - headscale.headscale.svc.cluster.local:9090
+      # Reads Azure Monitor metrics of the DIS DB servers (Azure Database for
+      # PostgreSQL flexible servers). Azure cannot export these metrics to an
+      # Azure Monitor workspace itself.
+      #
+      # The receiver has no subscription or resource group in its configuration.
+      # It finds each server that the collector identity can read. The role
+      # assignment of the identity is therefore the switch: without it, the
+      # receiver finds no server and sends nothing.
+      azure_monitor:
+        discover_subscriptions: true
+        # The extension passes on the scope that the Azure SDK asks for. Its own
+        # scopes setting applies only to the remote write exporter.
+        auth:
+          authenticator: azureauth
+        collection_interval: 60s
+        # A new server, or a new role assignment, shows after 30 minutes at most.
+        cache_resources: 1800
+        services:
+          - Microsoft.DBforPostgreSQL/flexibleServers
+        # One series for each server and metric. The label "name" identifies
+        # the server.
+        dimensions:
+          enabled: false
+        # max_connections is not in this list. Azure reports it every 30
+        # minutes, and the receiver keeps the Azure timestamp. The workspace
+        # can reject a sample that old.
+        metrics:
+          Microsoft.DBforPostgreSQL/flexibleServers:
+            active_connections: [Average, Maximum]
+            cpu_percent: [Average]
+            is_db_alive: [Maximum]
+            memory_percent: [Average]
+            storage_percent: [Maximum]
     service:
       pipelines:
         metrics:
-          receivers: [otlp, prometheus/pods, prometheus/headscale]
+          receivers: [otlp, prometheus/pods, prometheus/headscale, azure_monitor]
