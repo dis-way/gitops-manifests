@@ -1,5 +1,6 @@
 # In product namespaces, Flux must apply a product's Kustomizations and
-# HelmReleases as the product's own ServiceAccount, and nothing else:
+# HelmReleases as the product's own ServiceAccount, and use no controller
+# identity for them:
 # - spec.serviceAccountName must be set. Without it, the controller uses its
 #   --default-service-account, or, without that flag, its own identity, which
 #   is cluster-admin.
@@ -8,8 +9,18 @@
 #   identity) instead of impersonating the ServiceAccount.
 # - The source must be in the object's own namespace. The controllers refuse
 #   cross-namespace references only with --no-cross-namespace-refs.
-# Only Kustomizations and HelmReleases apply objects to the cluster. On the
-# source kinds, serviceAccountName only selects pull credentials.
+# - spec.decryption (Kustomization) must set serviceAccountName. Without it,
+#   SOPS authenticates to a cloud KMS such as Azure Key Vault with the
+#   controller's identity. A secretRef does not prevent that: SOPS uses static
+#   cloud credentials from the Secret only if it has them.
+# Only Kustomizations and HelmReleases apply objects to the cluster. The source
+# kinds are not checked: a source with provider: azure and no
+# serviceAccountName pulls with the controller's identity, but products use
+# that to pull their own artifacts, and it gives read access to registries,
+# not write access to the cluster.
+# Every requester is checked, cluster admins included: the identity that
+# applies a product's syncroot may itself be cluster-admin, or a controller,
+# and must not exempt what it writes. To break glass, add a PolicyException.
 # Keep the rules in sync with the ValidatingAdmissionPolicy flux-tenant-guard in
 # the package oci/flux-tenant-guard (added in dis-way/gitops-manifests#2872),
 # which does the same on dis-edge clusters.
@@ -50,12 +61,16 @@ spec:
     # The Flux controllers write finalizers and annotations on the objects they
     # reconcile. Without this, a Deny policy would block them on an object
     # created before the policy, and its deletion would hang on the finalizer.
-    # There is no request in the background scan, so nothing is exempt there.
+    # Only updates that leave spec unchanged are exempt: a syncroot that
+    # applies as a controller identity still has its creates and spec changes
+    # checked. There is no request in the background scan, so nothing is
+    # exempt there.
     - name: exempt
       expression: |-
         request.?userInfo.?username.orValue('') in
           ['system:serviceaccount:flux-system:kustomize-controller',
-           'system:serviceaccount:flux-system:helm-controller']
+           'system:serviceaccount:flux-system:helm-controller'] &&
+        request.?operation.orValue('') == 'UPDATE' && object.spec == oldObject.spec
     # Namespaces of the source references; '' where none is set.
     - name: sourceNamespaces
       expression: |-
@@ -72,3 +87,8 @@ spec:
     - expression: "variables.exempt || variables.sourceNamespaces.all(n, n == '' || n == object.metadata.namespace)"
       messageExpression: >-
         object.kind + ' ' + object.metadata.name + ' must use a source in its own namespace, ' + object.metadata.namespace + '.'
+    - expression: >-
+        variables.exempt || !has(object.spec.decryption) ||
+        object.spec.decryption.?serviceAccountName.orValue('') != ''
+      messageExpression: >-
+        object.kind + ' ' + object.metadata.name + ' must set spec.decryption.serviceAccountName, so that SOPS does not use the controller identity.'
