@@ -93,6 +93,10 @@
       "release-type": "simple",
       "component": "oci-external-secrets-operator"
     },
+    "oci/flux-tenant-guard": {
+      "release-type": "simple",
+      "component": "oci-flux-tenant-guard"
+    },
     "oci/flux-webhook-receiver": {
       "release-type": "simple",
       "component": "oci-flux-webhook-receiver"

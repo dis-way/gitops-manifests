@@ -1,0 +1,71 @@
+# In product namespaces, Flux must apply a product's Kustomizations and
+# HelmReleases as the product's own ServiceAccount, and nothing else:
+# - spec.serviceAccountName must be set. Without it, the controller uses its
+#   --default-service-account, or, without that flag, its own identity, which
+#   is cluster-admin.
+# - spec.kubeConfig must not be set. With a kubeConfig, Flux applies with the
+#   kubeconfig's credentials (or, with configMapRef, the controller's cloud
+#   identity) instead of impersonating the ServiceAccount.
+# - The source must be in the object's own namespace. The controllers refuse
+#   cross-namespace references only with --no-cross-namespace-refs.
+# Only Kustomizations and HelmReleases apply objects to the cluster. On the
+# source kinds, serviceAccountName only selects pull credentials.
+# Keep the rules in sync with the Kyverno ValidatingPolicy flux-tenant-guard in
+# oci/kyverno-policies/multitenancy, which does the same on dis-core clusters.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: flux-tenant-guard
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      # Not the status subresource: the controllers must always be able to
+      # write the status.
+      - apiGroups: ["kustomize.toolkit.fluxcd.io"]
+        apiVersions: ["*"]
+        resources: ["kustomizations"]
+        operations: ["CREATE", "UPDATE"]
+      - apiGroups: ["helm.toolkit.fluxcd.io"]
+        apiVersions: ["*"]
+        resources: ["helmreleases"]
+        operations: ["CREATE", "UPDATE"]
+  matchConditions:
+    - name: product-namespace
+      expression: "request.namespace.startsWith('product-')"
+  variables:
+    # The Flux controllers write finalizers and annotations on the objects they
+    # reconcile. Without this, a Deny binding would block them on an object
+    # created before the policy, and its deletion would hang on the finalizer.
+    - name: controllers
+      expression: |-
+        ['system:serviceaccount:flux-system:kustomize-controller',
+         'system:serviceaccount:flux-system:helm-controller']
+    # Break-glass. A subject that may delete this policy's binding is a cluster
+    # admin. The policy cannot stop a cluster admin, so it admits them. A product
+    # namespace admin cannot delete a cluster-scoped binding and stays checked.
+    - name: clusterAdmin
+      expression: |-
+        authorizer.group('admissionregistration.k8s.io').resource('validatingadmissionpolicybindings')
+          .name('flux-tenant-guard').check('delete').allowed()
+    - name: exempt
+      expression: "request.userInfo.username in variables.controllers || variables.clusterAdmin"
+    # Namespaces of the source references; '' where none is set.
+    - name: sourceNamespaces
+      expression: |-
+        object.kind == 'HelmRelease'
+          ? [object.spec.?chart.?spec.?sourceRef.?namespace.orValue(''), object.spec.?chartRef.?namespace.orValue('')]
+          : [object.spec.?sourceRef.?namespace.orValue('')]
+  validations:
+    - expression: "variables.exempt || object.spec.?serviceAccountName.orValue('') != ''"
+      messageExpression: >-
+        object.kind + ' ' + object.metadata.name + ' must set spec.serviceAccountName, normally flux-applier.'
+      reason: Invalid
+    - expression: "variables.exempt || !has(object.spec.kubeConfig)"
+      messageExpression: >-
+        object.kind + ' ' + object.metadata.name + ' must not set spec.kubeConfig in a product namespace.'
+      reason: Invalid
+    - expression: "variables.exempt || variables.sourceNamespaces.all(n, n == '' || n == request.namespace)"
+      messageExpression: >-
+        object.kind + ' ' + object.metadata.name + ' must use a source in its own namespace, ' + request.namespace + '.'
+      reason: Invalid
