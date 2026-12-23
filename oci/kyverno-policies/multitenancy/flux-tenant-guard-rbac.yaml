@@ -1,0 +1,16 @@
+# Read access to the Flux objects that flux-tenant-guard checks. The Kyverno
+# reports controller needs it to scan objects that already exist and write
+# PolicyReports. Kyverno aggregates ClusterRoles with this label into its own.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: kyverno:reports-controller:flux-tenant-guard
+  labels:
+    rbac.kyverno.io/aggregate-to-reports-controller: "true"
+rules:
+  - apiGroups: ["kustomize.toolkit.fluxcd.io"]
+    resources: ["kustomizations"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["helm.toolkit.fluxcd.io"]
+    resources: ["helmreleases"]
+    verbs: ["get", "list", "watch"]

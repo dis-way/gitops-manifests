@@ -1,0 +1,73 @@
+# In product namespaces, Flux must apply a product's Kustomizations and
+# HelmReleases as the product's own ServiceAccount, and nothing else:
+# - spec.serviceAccountName must be set. Without it, the controller uses its
+#   --default-service-account, or, without that flag, its own identity, which
+#   is cluster-admin.
+# - spec.kubeConfig must not be set. With a kubeConfig, Flux applies with the
+#   kubeconfig's credentials (or, with configMapRef, the controller's cloud
+#   identity) instead of impersonating the ServiceAccount.
+# - The source must be in the object's own namespace. The controllers refuse
+#   cross-namespace references only with --no-cross-namespace-refs.
+# Only Kustomizations and HelmReleases apply objects to the cluster. On the
+# source kinds, serviceAccountName only selects pull credentials.
+# Keep the rules in sync with the ValidatingAdmissionPolicy flux-tenant-guard in
+# oci/flux-tenant-guard, which does the same on dis-edge clusters.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: flux-tenant-guard
+  annotations:
+    policies.kyverno.io/title: Flux tenant guard
+    policies.kyverno.io/category: Multi-Tenancy
+    policies.kyverno.io/severity: high
+spec:
+  # Audit first: admitted, reported in PolicyReports. Switch to Deny when the
+  # reports show no failure for flux-tenant-guard.
+  validationActions: [Audit]
+  evaluation:
+    # The background scan reports objects that already exist.
+    background:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+      # Not the status subresource: the controllers must always be able to
+      # write the status. The reports controller cannot resolve the wildcard
+      # version "*", so the scan needs the exact versions. Requests in other
+      # served versions are converted and still matched.
+      - apiGroups: ["kustomize.toolkit.fluxcd.io"]
+        apiVersions: ["v1"]
+        resources: ["kustomizations"]
+        operations: ["CREATE", "UPDATE"]
+      - apiGroups: ["helm.toolkit.fluxcd.io"]
+        apiVersions: ["v2"]
+        resources: ["helmreleases"]
+        operations: ["CREATE", "UPDATE"]
+  matchConditions:
+    - name: product-namespace
+      expression: "object.metadata.namespace.startsWith('product-')"
+  variables:
+    # The Flux controllers write finalizers and annotations on the objects they
+    # reconcile. Without this, a Deny policy would block them on an object
+    # created before the policy, and its deletion would hang on the finalizer.
+    # There is no request in the background scan, so nothing is exempt there.
+    - name: exempt
+      expression: |-
+        request.?userInfo.?username.orValue('') in
+          ['system:serviceaccount:flux-system:kustomize-controller',
+           'system:serviceaccount:flux-system:helm-controller']
+    # Namespaces of the source references; '' where none is set.
+    - name: sourceNamespaces
+      expression: |-
+        object.kind == 'HelmRelease'
+          ? [object.spec.?chart.?spec.?sourceRef.?namespace.orValue(''), object.spec.?chartRef.?namespace.orValue('')]
+          : [object.spec.?sourceRef.?namespace.orValue('')]
+  validations:
+    - expression: "variables.exempt || object.spec.?serviceAccountName.orValue('') != ''"
+      messageExpression: >-
+        object.kind + ' ' + object.metadata.name + ' must set spec.serviceAccountName, normally flux-applier.'
+    - expression: "variables.exempt || !has(object.spec.kubeConfig)"
+      messageExpression: >-
+        object.kind + ' ' + object.metadata.name + ' must not set spec.kubeConfig in a product namespace.'
+    - expression: "variables.exempt || variables.sourceNamespaces.all(n, n == '' || n == object.metadata.namespace)"
+      messageExpression: >-
+        object.kind + ' ' + object.metadata.name + ' must use a source in its own namespace, ' + object.metadata.namespace + '.'
