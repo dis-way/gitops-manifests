@@ -10,7 +10,7 @@ In a `product-*` namespace, a `Kustomization` or `HelmRelease` must:
 
 The binding runs with `Audit` and `Warn`: requests are admitted, the applier gets a warning and the audit log an annotation for `flux-tenant-guard`. Switch it to `Deny` when the audit log shows no failure. The `flux-system` `kustomize-controller` and `helm-controller`, and subjects that may delete the binding (cluster admins), are exempt, so the controllers can still write finalizers on objects that predate the policy.
 
-The dis-core clusters get the same rules from the Kyverno `ValidatingPolicy` `flux-tenant-guard` in `oci/kyverno-policies` (`multitenancy`). Keep the two in sync.
+The dis-core clusters get the same rules from the Kyverno `ValidatingPolicy` `flux-tenant-guard` in `oci/kyverno-policies` (`multitenancy`), added in [#2871](https://github.com/dis-way/gitops-manifests/pull/2871). Keep the two in sync.
 
 ## Variables
 

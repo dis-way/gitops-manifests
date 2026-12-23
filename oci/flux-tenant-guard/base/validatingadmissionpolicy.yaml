@@ -11,7 +11,8 @@
 # Only Kustomizations and HelmReleases apply objects to the cluster. On the
 # source kinds, serviceAccountName only selects pull credentials.
 # Keep the rules in sync with the Kyverno ValidatingPolicy flux-tenant-guard in
-# oci/kyverno-policies/multitenancy, which does the same on dis-core clusters.
+# oci/kyverno-policies/multitenancy (added in dis-way/gitops-manifests#2871),
+# which does the same on dis-core clusters.
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
