@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.0](https://github.com/dis-way/gitops-manifests/compare/oci-otel-collector-v2.4.0...oci-otel-collector-v2.5.0) (2026-12-23)
+
+
+### Features
+
+* **otel-collector:** read the metrics of the DIS DB servers on admin clusters ([#2855](https://github.com/dis-way/gitops-manifests/issues/2855)) ([f990177](https://github.com/dis-way/gitops-manifests/commit/f990177897ee1a96b3fa85d4c4da005b410ad133))
+
 ## [2.4.0](https://github.com/dis-way/gitops-manifests/compare/oci-otel-collector-v2.3.1...oci-otel-collector-v2.4.0) (2026-12-11)
 
 
