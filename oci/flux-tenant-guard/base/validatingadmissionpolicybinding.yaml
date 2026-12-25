@@ -1,0 +1,9 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: flux-tenant-guard
+spec:
+  policyName: flux-tenant-guard
+  # Audit and Warn first. Switch to Deny when the audit log shows no failure
+  # for flux-tenant-guard.
+  validationActions: ["Audit", "Warn"]
