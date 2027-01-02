@@ -34,7 +34,7 @@ spec:
         # renovate: datasource=docker depName=valkey/valkey
         valkey: altinncr.azurecr.io/docker.io/valkey/valkey:9.2.2
         # renovate: datasource=docker depName=oliver006/redis_exporter
-        exporter: altinncr.azurecr.io/docker.io/oliver006/redis_exporter:v1.100.0
+        exporter: altinncr.azurecr.io/docker.io/oliver006/redis_exporter:v1.101.1
     metrics:
       serviceMonitor:
         enabled: true
